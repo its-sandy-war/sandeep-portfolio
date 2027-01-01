@@ -193,3 +193,95 @@ export const education = [
     detail: 'Class Representative.',
   },
 ];
+
+export const skillProofs = {
+  Python: 'Used end-to-end in 29,000+ image YOLO pipeline & Head-Pose Estimation.',
+  TensorFlow: 'Built & iterated CNN/YOLO object detection models (~86% accuracy).',
+  Keras: 'Rapid model prototyping, training & evaluation during IIITDM research.',
+  OpenCV: 'Real-time facial landmark frame processing & PnP pose geometry.',
+  MediaPipe: '3D facial landmark extraction for low-latency head-pose tracking.',
+  NumPy: 'Vectorized image preprocessing, tensor manipulation & matrix math.',
+  Pandas: 'Dataset cleaning, tabular analysis & statistical feature prep.',
+  C: 'Parallelized Genetic Algorithm fitness calculation with OpenMP & MPI.',
+  'C++': 'Implemented core geometric rendering & transformation algorithms.',
+  OpenGL: 'Hardware-accelerated line/polygon rendering & 2D/3D transforms.',
+  'Parallel Computing (OpenMP)': 'Shared-memory multi-core speedup for evolutionary compute.',
+  'Distributed Computing (MPI)': 'Multi-VM distributed message-passing optimization.',
+  'Data Structures & Algorithms': 'Core CSE foundation from IIITDM Kancheepuram & IIT-JEE.',
+  Git: 'Version control across research & coursework pipelines.',
+  Linux: 'Multi-VM MPI cluster execution and development environment.',
+};
+
+export const timelineMilestones = [
+  {
+    year: '2015 – 2017',
+    title: 'Secondary School (10th) — 8.8 CGPA',
+    place: 'Army Public School, Jammu Cantt',
+    tag: 'Foundation',
+    summary: 'Served as Class Representative while building strong mathematics and science fundamentals.',
+  },
+  {
+    year: '2017 – 2019',
+    title: 'Senior Secondary (12th) — 88.2% & IIT-JEE',
+    place: 'Army Public School, Jammu Cantt',
+    tag: 'Milestone',
+    summary: 'Qualified IIT-JEE (90th percentile), earning admission to IIITDM Kancheepuram.',
+  },
+  {
+    year: '2019 – 2024',
+    title: 'Dual Degree (B.Tech + M.Tech) in CSE',
+    place: 'IIITDM Kancheepuram, Chennai',
+    tag: 'Engineering',
+    summary: 'Completed integrated undergraduate + postgraduate CSE degree with Deep Learning, HPC, and Computer Graphics.',
+  },
+  {
+    year: 'May 2023 – May 2024',
+    title: 'Research Intern, Deep Learning',
+    place: 'IIITDM Kancheepuram, Chennai',
+    tag: 'Research',
+    summary: 'Analyzed 29,000+ dashcam images and trained a CNN/YOLO road-object detector achieving ~86% accuracy.',
+  },
+  {
+    year: 'July 2024 – Present',
+    title: 'UPSC Civil Services Preparation',
+    place: 'Independent Full-Time Study',
+    tag: 'Discipline',
+    summary: 'Mastered structured long-horizon self-study across economics, public administration, and analytical writing.',
+  },
+  {
+    year: '2026 – 2028',
+    title: 'MA Applied Economics',
+    place: 'Bundelkhand University, Jhansi, UP',
+    tag: 'Quantitative',
+    summary: 'Combining formal Macroeconomics, Microeconomics, Statistics, and Research Methodology with ML engineering.',
+  },
+];
+
+export const dualLens = {
+  ml: {
+    label: 'ML & Computer Vision',
+    headline: 'Deep Learning & Systems Engineer',
+    summary:
+      'Dual-Degree CSE graduate (IIITDM Kancheepuram) with hands-on experience in CNN/YOLO object detection across 29,000+ dashcam frames (~86% accuracy), real-time OpenCV/MediaPipe tracking, and OpenMP/MPI parallel computing.',
+    prioritizedSkills: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'MediaPipe', 'C', 'C++', 'OpenMP', 'MPI', 'OpenGL'],
+    focusMetrics: [
+      { value: '29,000+ Images', label: 'Dashcam Frames Analyzed', detail: 'Autonomous-driving perception dataset' },
+      { value: '~86% YOLO Acc', label: 'Object Detection Model', detail: 'CNN-based road object classification' },
+      { value: 'OpenMP + MPI', label: 'Parallel Computing', detail: 'Shared-memory & multi-VM C/C++' },
+      { value: 'B.Tech + M.Tech', label: 'Dual Degree in CSE', detail: 'IIITDM Kancheepuram (2019–2024)' },
+    ],
+  },
+  econ: {
+    label: 'Data & Applied Economics',
+    headline: 'Quantitative Data & Economics Analyst',
+    summary:
+      'Combining a Dual Degree in Computer Science (IIITDM Kancheepuram) with an MA in Applied Economics (Macroeconomics, Microeconomics, Statistics, Research Methodology) to turn complex datasets into rigorous statistical & ML insights.',
+    prioritizedSkills: ['Python', 'Pandas', 'NumPy', 'Statistics', 'Research Methodology', 'Macroeconomics', 'Microeconomics', 'TensorFlow', 'Jupyter Notebook'],
+    focusMetrics: [
+      { value: 'MA Applied Econ', label: 'Bundelkhand University', detail: 'Macro, Micro, Statistics & Research (2026–2028)' },
+      { value: '29,000+ Samples', label: 'Data Pipeline Scale', detail: 'Preprocessing, modeling & evaluation in Python' },
+      { value: 'Statistics & ML', label: 'Quantitative Toolkit', detail: 'NumPy, Pandas, TensorFlow & Research Methodology' },
+      { value: 'UPSC Analytical', label: 'Policy & Economics', detail: 'Structured analysis, public admin & essay rigor' },
+    ],
+  },
+};

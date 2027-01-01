@@ -4,7 +4,14 @@ import { projects } from '../data/resumeData';
 
 const CATEGORIES = ['All', 'Computer Vision', 'HPC & Systems', 'Graphics'];
 
-export default function ProjectsSection() {
+export default function ProjectsSection({
+  cardStyle,
+  textColor = 'var(--text-primary)',
+  mutedColor = 'var(--text-secondary)',
+  accentColor = 'var(--accent-cyan)',
+  isLight = false,
+  alignStart = false,
+}) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [expandedId, setExpandedId] = useState('yolo-perception');
 
@@ -17,11 +24,13 @@ export default function ProjectsSection() {
     <section id="projects" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-tag">
+          <span className="section-tag" style={{ color: accentColor }}>
             <Terminal size={14} /> // PROJECTS_LAB
           </span>
-          <h2 className="section-title">Selected Engineering &amp; Research Work</h2>
-          <p className="section-subtitle">
+          <h2 className="section-title" style={{ color: textColor }}>
+            Selected Engineering &amp; Research Work
+          </h2>
+          <p className="section-subtitle" style={{ color: mutedColor }}>
             Computer vision pipelines, parallelized high-performance computing, and interactive
             OpenGL graphics — built from first principles in Python, C, and C++.
           </p>
@@ -36,17 +45,29 @@ export default function ProjectsSection() {
               aria-selected={activeCategory === cat}
               onClick={() => setActiveCategory(cat)}
               className={`filter-btn ${activeCategory === cat ? 'active' : ''}`}
+              style={
+                isLight
+                  ? {
+                      background: activeCategory === cat ? accentColor : '#ffffff',
+                      color: activeCategory === cat ? '#ffffff' : textColor,
+                      borderColor: activeCategory === cat ? accentColor : 'var(--border-subtle)',
+                    }
+                  : undefined
+              }
             >
               {cat}
             </button>
           ))}
         </div>
 
-        <div className="projects-grid">
+        <div
+          className="projects-grid"
+          style={alignStart ? { alignItems: 'start' } : undefined}
+        >
           {filtered.map((project) => {
             const isOpen = expandedId === project.id;
             return (
-              <article key={project.id} className="lab-card project-card">
+              <article key={project.id} className="lab-card project-card" style={cardStyle}>
                 <div>
                   <div className="project-head">
                     <span className="project-badge">{project.badge}</span>
@@ -54,20 +75,33 @@ export default function ProjectsSection() {
                       style={{
                         fontFamily: 'var(--font-mono)',
                         fontSize: '0.75rem',
-                        color: 'var(--text-muted)',
+                        color: mutedColor,
                       }}
                     >
                       {project.period}
                     </span>
                   </div>
 
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-subtitle">{project.subtitle}</p>
-                  <p className="project-desc">{project.description}</p>
+                  <h3 className="project-title" style={{ color: textColor }}>{project.title}</h3>
+                  <p className="project-subtitle" style={{ color: accentColor }}>{project.subtitle}</p>
+                  <p className="project-desc" style={{ color: mutedColor }}>{project.description}</p>
 
                   {isOpen && (
-                    <div className="project-arch">
-                      <strong style={{ color: '#e2e8f0', fontFamily: 'var(--font-mono)', fontSize: '0.76rem' }}>
+                    <div
+                      className="project-arch"
+                      style={
+                        isLight
+                          ? { background: '#f8fafc', color: mutedColor, borderColor: 'var(--border-subtle)' }
+                          : undefined
+                      }
+                    >
+                      <strong
+                        style={{
+                          color: textColor,
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.76rem',
+                        }}
+                      >
                         PIPELINE &amp; IMPLEMENTATION
                       </strong>
                       <ul>
@@ -82,7 +116,15 @@ export default function ProjectsSection() {
                 <div>
                   <div className="pill-row" style={{ marginBottom: '0.9rem' }}>
                     {project.tech.map((t) => (
-                      <span key={t} className="tech-pill">
+                      <span
+                        key={t}
+                        className="tech-pill"
+                        style={
+                          isLight
+                            ? { background: '#f1f5f9', color: '#1e293b', borderColor: 'var(--border-subtle)' }
+                            : undefined
+                        }
+                      >
                         {t}
                       </span>
                     ))}
@@ -93,7 +135,7 @@ export default function ProjectsSection() {
                       type="button"
                       onClick={() => setExpandedId(isOpen ? null : project.id)}
                       className="icon-link"
-                      style={{ background: 'none', border: 'none', padding: 0 }}
+                      style={{ background: 'none', border: 'none', padding: 0, color: mutedColor }}
                     >
                       {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                       <span>{isOpen ? 'Hide details' : 'Architecture details'}</span>

@@ -34,6 +34,10 @@ export default function VisionCanvas() {
 
       const w = canvas.width;
       const h = canvas.height;
+      if (w <= 0 || h <= 0) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
       ctx.save();
       ctx.clearRect(0, 0, w, h);
 
