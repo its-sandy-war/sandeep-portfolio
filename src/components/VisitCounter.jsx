@@ -12,14 +12,14 @@ export default function VisitCounter() {
     let cancelled = false;
     const alreadyCounted = sessionStorage.getItem(SESSION_FLAG) === '1';
     const endpoint = alreadyCounted
-      ? `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}`
-      : `https://api.counterapi.dev/v1/${NAMESPACE}/${KEY}/up`;
+      ? `https://abacus.jasoncameron.dev/get/${NAMESPACE}/${KEY}`
+      : `https://abacus.jasoncameron.dev/hit/${NAMESPACE}/${KEY}`;
 
     fetch(endpoint)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (cancelled || !data || typeof data.count !== 'number') return;
-        setVisits(data.count);
+        if (cancelled || !data || typeof data.value !== 'number') return;
+        setVisits(data.value);
         if (!alreadyCounted) {
           sessionStorage.setItem(SESSION_FLAG, '1');
         }
