@@ -6,12 +6,11 @@ export const profile = {
     'Dual-Degree CSE graduate (IIITDM Kancheepuram) building computer vision pipelines, deep learning models, and high-performance C/C++ systems.',
   location: 'Jhansi, Uttar Pradesh, India',
   availability: 'Available for Remote Roles (ML / Data / Software)',
-  // Placeholder phone number (real number intentionally hidden per user request)
-  phone: '+91-98765-43210',
-  phoneNote: 'Placeholder number',
   email: 'sahirwar109@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ahirwarsandeep',
   linkedinLabel: 'linkedin.com/in/ahirwarsandeep',
+  instagram: 'https://www.instagram.com/iamsandeepahirwar',
+  instagramLabel: 'instagram.com/iamsandeepahirwar',
   github: 'https://github.com/ahirwarsandeep-placeholder',
   summary:
     'Computer Science graduate (Dual Degree, IIITDM Kancheepuram) with hands-on experience in deep learning and computer vision, including CNN/YOLO-based object detection on 29,000+ images. Seeking an entry-level, remote technical role (Machine Learning / Data / Software) where I can apply applied ML, Python, and data-analysis skills while continuing to grow technically.',

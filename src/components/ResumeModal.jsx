@@ -8,7 +8,7 @@ export default function ResumeModal({ open, onClose }) {
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Printable Resume">
       <div className="resume-toolbar no-print">
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.82rem', color: '#94a3b8' }}>
-          PRINTABLE_RESUME_VIEW // PLACEHOLDER PHONE ACTIVE
+          PRINTABLE_RESUME_VIEW
         </span>
         <div style={{ display: 'flex', gap: '0.6rem' }}>
           <button
@@ -38,7 +38,7 @@ export default function ResumeModal({ open, onClose }) {
             {profile.name.toUpperCase()}
           </h1>
           <p style={{ margin: '0.35rem 0 0', fontSize: '0.84rem', color: '#334155' }}>
-            {profile.location} | {profile.phone} | {profile.email} | {profile.linkedinLabel}
+            {profile.location} | {profile.email} | {profile.linkedinLabel}
           </p>
         </header>
 

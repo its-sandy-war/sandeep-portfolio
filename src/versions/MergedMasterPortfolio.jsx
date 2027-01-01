@@ -7,16 +7,17 @@ import {
   Cpu,
   FileText,
   GraduationCap,
+  Instagram,
   Layers,
   Linkedin,
   Mail,
   MapPin,
-  Phone,
   Send,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
-import VisionCanvas from '../components/VisionCanvas';
+import LiveCVStage from '../components/LiveCVStage';
 import ProjectsSection from '../components/ProjectsSection';
+import VisitCounter from '../components/VisitCounter';
 import {
   dualLens,
   education,
@@ -30,6 +31,7 @@ export default function MergedMasterPortfolio({ onOpenResume, onOpenPalette }) {
   const [lens, setLens] = useState('ml');
   const [copiedKey, setCopiedKey] = useState(null);
   const [toastMsg, setToastMsg] = useState('');
+  const [formStatus, setFormStatus] = useState('idle'); // 'idle' | 'sending' | 'sent' | 'error'
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
 
   const copyText = async (value, key) => {
@@ -50,11 +52,34 @@ export default function MergedMasterPortfolio({ onOpenResume, onOpenPalette }) {
     e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
   };
 
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formState.name || 'Visitor'}`);
-    const body = encodeURIComponent(`Name: ${formState.name}\nEmail: ${formState.email}\n\n${formState.message}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    const accessKey = 'a62f8dca-b664-45b7-92e0-062d539c261e';
+    setFormStatus('sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formState.name,
+          email: formState.email,
+          message: formState.message,
+          subject: `Portfolio Inquiry from ${formState.name || 'Visitor'}`,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error('Failed to send');
+      setFormStatus('sent');
+      setFormState({ name: '', email: '', message: '' });
+      setToastMsg('Message sent directly to Sandeep!');
+      setTimeout(() => setToastMsg(''), 3000);
+    } catch {
+      setFormStatus('error');
+    }
   };
 
   const activeLens = dualLens[lens];
@@ -130,7 +155,7 @@ export default function MergedMasterPortfolio({ onOpenResume, onOpenPalette }) {
                 </div>
               </div>
 
-              <VisionCanvas />
+              <LiveCVStage />
             </div>
 
             {/* Metrics Strip */}
@@ -295,26 +320,17 @@ export default function MergedMasterPortfolio({ onOpenResume, onOpenPalette }) {
                   </button>
                 </div>
 
-                <div className="contact-item">
+                <a href={profile.instagram} target="_blank" rel="noreferrer" className="contact-item">
                   <div>
                     <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-                      PHONE ({profile.phoneNote.toUpperCase()})
+                      INSTAGRAM
                     </div>
-                    <div style={{ fontWeight: 500, marginTop: '0.15rem', display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                      <Phone size={14} color="#38bdf8" />
-                      {profile.phone}
+                    <div style={{ fontWeight: 500, marginTop: '0.15rem', color: '#38bdf8' }}>
+                      {profile.instagramLabel}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => copyText(profile.phone, 'phone')}
-                    className="btn btn-secondary"
-                    style={{ padding: '0.42rem 0.75rem', fontSize: '0.8rem' }}
-                  >
-                    {copiedKey === 'phone' ? <Check size={14} color="#34d399" /> : <Copy size={14} />}
-                    <span>{copiedKey === 'phone' ? 'Copied' : 'Copy'}</span>
-                  </button>
-                </div>
+                  <Instagram size={18} color="#38bdf8" />
+                </a>
 
                 <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact-item">
                   <div>
@@ -351,10 +367,36 @@ export default function MergedMasterPortfolio({ onOpenResume, onOpenPalette }) {
                   value={formState.message}
                   onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                 />
-                <button type="submit" className="btn btn-primary" style={{ background: '#38bdf8', color: '#041016' }}>
+                <button
+                  type="submit"
+                  disabled={formStatus === 'sending'}
+                  className="btn btn-primary"
+                  style={{ background: '#38bdf8', color: '#041016', opacity: formStatus === 'sending' ? 0.7 : 1 }}
+                >
                   <Send size={15} />
-                  <span>Open Email Draft</span>
+                  <span>
+                    {formStatus === 'sending'
+                      ? 'Sending...'
+                      : formStatus === 'sent'
+                      ? 'Message Sent!'
+                      : 'Send Direct Message'}
+                  </span>
                 </button>
+                {formStatus === 'sent' && (
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#34d399' }}>
+                    ✓ Delivered! Your message has been sent to {profile.email}.
+                  </div>
+                )}
+                {formStatus === 'needs-key' && (
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#fbbf24' }}>
+                    Web3Forms access key not added yet. Get your free key at web3forms.com for {profile.email}.
+                  </div>
+                )}
+                {formStatus === 'error' && (
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#fbbf24' }}>
+                    Could not reach form service. Please email {profile.email} directly.
+                  </div>
+                )}
               </form>
             </div>
           </div>
@@ -362,11 +404,14 @@ export default function MergedMasterPortfolio({ onOpenResume, onOpenPalette }) {
       </main>
 
       <footer className="footer no-print">
-        <div className="container" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem' }}>
+        <div className="container" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
           <span>© {new Date().getFullYear()} {profile.name}. Built with React &amp; Vite.</span>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>
-            {profile.location}
-          </span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.85rem' }}>
+            <VisitCounter />
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>
+              {profile.location}
+            </span>
+          </div>
         </div>
       </footer>
 
